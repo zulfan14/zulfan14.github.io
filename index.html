@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="/img/Zulfan.png" />
@@ -9,11 +9,11 @@
     <title>Muhammad Zulfan — Backend Developer & Operations Manager</title>
     <meta
       name="description"
-      content="Muhammad Zulfan is a Backend Developer and Operations Manager based in Banda Aceh, Indonesia. Skilled in PHP, Laravel, CodeIgniter, MySQL, JavaScript, and more."
+      content="Muhammad Zulfan is a Backend Developer and Operations Manager based in Banda Aceh, Indonesia. Skilled in PHP, Laravel, CodeIgniter, Express.js, MySQL, JavaScript, and REST APIs."
     />
     <meta
       name="keywords"
-      content="Muhammad Zulfan, Backend Developer, Operations Manager, PHP, Laravel, CodeIgniter, Web Developer, Banda Aceh, Indonesia"
+      content="Muhammad Zulfan, Backend Developer, Operations Manager, PHP, Laravel, CodeIgniter, Express.js, MySQL, Web Developer, Banda Aceh, Indonesia"
     />
     <meta name="author" content="Muhammad Zulfan" />
 
@@ -21,27 +21,41 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://zulfan14.github.io/" />
     <meta property="og:title" content="Muhammad Zulfan — Backend Developer & Operations Manager" />
-    <meta property="og:description" content="Backend Developer and Operations Manager based in Banda Aceh, Indonesia. Skilled in PHP, Laravel, CodeIgniter, MySQL, JavaScript, and more." />
+    <meta property="og:description" content="Backend Developer and Operations Manager based in Banda Aceh, Indonesia. Skilled in PHP, Laravel, CodeIgniter, Express.js, MySQL, JavaScript, and more." />
     <meta property="og:image" content="https://zulfan14.github.io/img/profile.jpeg" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://zulfan14.github.io/" />
     <meta name="twitter:title" content="Muhammad Zulfan — Backend Developer & Operations Manager" />
-    <meta name="twitter:description" content="Backend Developer and Operations Manager based in Banda Aceh, Indonesia. Skilled in PHP, Laravel, CodeIgniter, MySQL, JavaScript, and more." />
+    <meta name="twitter:description" content="Backend Developer and Operations Manager based in Banda Aceh, Indonesia. Skilled in PHP, Laravel, CodeIgniter, Express.js, MySQL, JavaScript, and more." />
     <meta name="twitter:image" content="https://zulfan14.github.io/img/profile.jpeg" />
+
+    <!-- Theme Init (Default: Dark) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          if (saved === "light") {
+            document.documentElement.classList.remove("dark");
+          } else {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
     <!-- GitHub Pages SPA Redirect Trick -->
     <script type="text/javascript">
-      (function(){
+      (function () {
         var redirect = sessionStorage.redirect;
         delete sessionStorage.redirect;
         if (redirect && redirect != location.href) {
@@ -50,7 +64,7 @@
       })();
     </script>
   </head>
-  <body>
+  <body class="bg-canvas text-ink font-body antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

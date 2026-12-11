@@ -1,73 +1,101 @@
+import { useState } from "react";
 import { experiences, education } from "../data/experience";
-import ScrollReveal from "./ScrollReveal";
+
+type TabKey = "career" | "education";
 
 export default function Experience() {
+  const [activeTab, setActiveTab] = useState<TabKey>("career");
+
   return (
-    <section id="experience" className="py-24 relative">
-      <div className="container">
-        {/* Section Header */}
-        <ScrollReveal className="mb-16">
-          <span className="section-label">Career Path</span>
-          <h2 className="font-heading text-[clamp(2rem,4vw,3rem)] font-bold mb-5 text-[var(--text-primary)]">
+    <section
+      id="experience"
+      className="flex flex-col gap-8 pt-8 border-t border-divider"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h2 className="font-display text-label-md text-kicker uppercase">
+          Career &amp; Education
+        </h2>
+        <div
+          className="inline-flex bg-pill p-1 rounded-full"
+          role="tablist"
+          aria-label="Career or Education view"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "career"}
+            onClick={() => setActiveTab("career")}
+            className={`px-4 py-1 rounded-full font-body text-body-sm font-semibold transition-colors cursor-pointer ${
+              activeTab === "career"
+                ? "bg-emerald-cta text-cta-ink"
+                : "text-ink-muted hover:text-ink"
+            }`}
+          >
             Experience
-          </h2>
-        </ScrollReveal>
-
-        {/* Timeline */}
-        <div className="timeline">
-          {experiences.map((exp, i) => (
-            <ScrollReveal key={`${exp.company}-${exp.date}`} delay={0.05 * i}>
-              <div className="timeline-item px-6 py-7 sm:px-8 sm:py-7 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-[12px] transition-all duration-300 hover:bg-[var(--card-bg-hover)] hover:border-[var(--card-border-hover)] hover:translate-x-1">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-[#7c3aed]/10 border border-[#7c3aed]/20 rounded-full text-[0.78rem] font-semibold text-[var(--accent-2)] mb-3 tracking-[0.5px]">
-                  {exp.date}
-                </span>
-                <h3 className="font-heading text-[1.2rem] font-bold text-[var(--text-primary)] mb-1">
-                  {exp.role}
-                </h3>
-                <p className="text-[0.95rem] text-[var(--accent-1)] mb-3.5 font-medium">
-                  {exp.company}
-                </p>
-                <div className="timeline-desc text-[var(--text-secondary)] text-[0.92rem] leading-relaxed">
-                  <ul className="mt-2.5 pl-0">
-                    {exp.descriptions.map((desc, j) => (
-                      <li key={j}>{desc}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </ScrollReveal>
-          ))}
-        </div>
-
-        {/* Education */}
-        <ScrollReveal className="mt-16 mb-16">
-          <span className="section-label">Education</span>
-          <h2 className="font-heading text-[clamp(2rem,4vw,3rem)] font-bold mb-5 text-[var(--text-primary)]">
-            Academic Background
-          </h2>
-        </ScrollReveal>
-
-        <div className="grid grid-cols-1 gap-6 mt-10">
-          {education.map((edu, i) => (
-            <ScrollReveal key={edu.school} delay={0.1 * i}>
-              <div className="px-6 py-7 sm:px-8 sm:py-7 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-[12px] transition-all duration-300 hover:bg-[var(--card-bg-hover)] hover:border-[var(--card-border-hover)]">
-                <h3 className="font-heading text-[1.1rem] font-bold text-[var(--text-primary)] mb-1">
-                  {edu.degree}
-                </h3>
-                <p className="text-[0.95rem] text-[var(--accent-1)] mb-2">
-                  {edu.school}
-                </p>
-                <p className="text-[0.82rem] text-[var(--text-muted)] mb-3">
-                  {edu.date}
-                </p>
-                <p className="text-[0.9rem] text-[var(--text-secondary)] leading-relaxed">
-                  {edu.description}
-                </p>
-              </div>
-            </ScrollReveal>
-          ))}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "education"}
+            onClick={() => setActiveTab("education")}
+            className={`px-4 py-1 rounded-full font-body text-body-sm font-semibold transition-colors cursor-pointer ${
+              activeTab === "education"
+                ? "bg-emerald-cta text-cta-ink"
+                : "text-ink-muted hover:text-ink"
+            }`}
+          >
+            Education
+          </button>
         </div>
       </div>
+
+      {activeTab === "career" ? (
+        <div role="tabpanel" className="flex flex-col gap-6">
+          {experiences.map((exp, index) => (
+            <div
+              key={`${exp.company}-${exp.date}`}
+              className={`flex flex-col gap-1 ${
+                index > 0 ? "pt-5 border-t border-divider-subtle" : ""
+              }`}
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-4">
+                <h3 className="font-display text-title-md text-ink">
+                  {exp.role} · {exp.company}
+                </h3>
+                <span
+                  className={`font-mono text-mono-sm tabular-nums shrink-0 ${
+                    exp.current ? "text-emerald-brand" : "text-ink-muted"
+                  }`}
+                >
+                  {exp.date}
+                </span>
+              </div>
+              <p className="font-body text-body-sm text-ink-muted text-pretty">
+                {exp.summary}
+              </p>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div role="tabpanel" className="flex flex-col gap-6">
+          {education.map((edu) => (
+            <div key={edu.school} className="flex flex-col gap-2">
+              <span className="font-mono text-mono-sm text-emerald-brand tabular-nums">
+                {edu.date} · GPA {edu.gpa}
+              </span>
+              <h3 className="font-display text-title-lg text-ink">
+                {edu.degree}
+              </h3>
+              <span className="font-body text-body-md font-semibold text-ink-muted">
+                {edu.school}
+              </span>
+              <p className="font-body text-body-sm text-ink-muted pt-1 text-pretty">
+                {edu.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

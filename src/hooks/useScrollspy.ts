@@ -8,9 +8,12 @@ export function useScrollspy(sectionIds: string[], offset = 200): string {
       const scrollY = window.scrollY + offset;
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const el = document.getElementById(sectionIds[i]);
-        if (el && scrollY >= el.offsetTop) {
-          setActiveId(sectionIds[i]);
-          return;
+        if (el && el.offsetParent !== null) {
+          const top = el.getBoundingClientRect().top + window.scrollY;
+          if (scrollY >= top) {
+            setActiveId(sectionIds[i]);
+            return;
+          }
         }
       }
       setActiveId(sectionIds[0] || "");

@@ -1,57 +1,47 @@
-import { BiLogoGithub, BiLogoInstagram, BiLogoLinkedin } from "react-icons/bi";
-
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer id="footer" className="py-16 pb-8 border-t border-[var(--card-border)]">
-      <div className="container">
-        <div className="text-center">
-          {/* Social */}
-          <div className="flex justify-center gap-4 mb-8">
-            {[
-              {
-                href: "https://github.com/zulfan14",
-                icon: <BiLogoGithub />,
-                label: "GitHub",
-              },
-              {
-                href: "https://www.instagram.com/mhzulfan/?hl=id",
-                icon: <BiLogoInstagram />,
-                label: "Instagram",
-              },
-              {
-                href: "https://www.linkedin.com/in/muhammad-zulfan/",
-                icon: <BiLogoLinkedin />,
-                label: "LinkedIn",
-              },
-            ].map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                className="flex items-center justify-center w-10 h-10 rounded-full border border-[var(--card-border)] text-[var(--text-secondary)] text-base transition-all duration-300 hover:text-[var(--accent-1)] hover:border-[var(--accent-1)] hover:bg-[var(--accent-1)]/10 hover:-translate-y-0.5"
-              >
-                {social.icon}
-              </a>
-            ))}
-          </div>
+    <footer id="footer" className="bg-sky-top border-t border-divider">
+      <div className="max-w-5xl mx-auto px-5 md:px-6 py-8 md:py-10 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+        <span className="font-body text-body-sm text-ink-muted order-3 md:order-1">
+          © {year} Muhammad Zulfan. All Rights Reserved.
+        </span>
 
-          {/* Copyright */}
-          <p className="text-[var(--text-muted)] text-[0.85rem] mb-4">
-            © {year} Muhammad Zulfan. All Rights Reserved.
-          </p>
-          
-          {/* Visitor Counter */}
-          <div className="flex justify-center opacity-80 hover:opacity-100 transition-opacity duration-300">
-            <img 
-              src="https://komarev.com/ghpvc/?username=zulfan14-portfolio&label=visitors&color=10b981&style=flat"
-              alt="Visitor Count" 
-              loading="lazy" 
-            />
-          </div>
+        {/* Visitor Counter */}
+        <div className="order-2 opacity-85 hover:opacity-100 transition-opacity">
+          <img
+            src="https://komarev.com/ghpvc/?username=zulfan14-portfolio&label=visitors&color=047857&style=flat"
+            alt="Visitor Count"
+            loading="lazy"
+          />
+        </div>
+
+        <div className="flex items-center gap-6 order-1 md:order-3">
+          <a
+            href="https://github.com/zulfan14"
+            target="_blank"
+            rel="noreferrer"
+            className="font-body text-body-sm font-semibold text-ink hover:text-emerald-brand transition-colors"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/muhammad-zulfan/"
+            target="_blank"
+            rel="noreferrer"
+            className="font-body text-body-sm font-semibold text-ink hover:text-emerald-brand transition-colors"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="https://www.instagram.com/mhzulfan/?hl=id"
+            target="_blank"
+            rel="noreferrer"
+            className="font-body text-body-sm font-semibold text-ink hover:text-emerald-brand transition-colors"
+          >
+            Instagram
+          </a>
         </div>
       </div>
     </footer>
